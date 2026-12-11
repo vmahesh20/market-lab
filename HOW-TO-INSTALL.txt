@@ -1,0 +1,137 @@
+================================================================
+  MARKET LAB  -  HOW TO INSTALL (step by step)
+  Personal research tool for NSE stocks. Runs on your own PC.
+================================================================
+
+WHAT YOU NEED
+  - A Windows 10/11 PC (or a Mac)
+  - Internet connection
+  - About 1 GB free disk space
+  - 20-30 minutes for the first install (one time only)
+
+
+----------------------------------------------------------------
+STEP 1 - INSTALL PYTHON (free, one time)
+----------------------------------------------------------------
+  1. Open https://www.python.org/downloads/
+  2. Click the yellow "Download Python 3.x" button.
+  3. Open the downloaded file.
+  4. IMPORTANT: at the bottom of the first screen, TICK the box
+     "Add python.exe to PATH".
+  5. Click "Install Now" and wait until it says "Setup was successful".
+  6. Click Close.
+
+
+----------------------------------------------------------------
+STEP 2 - EXTRACT THE ZIP
+----------------------------------------------------------------
+  1. Copy the zip file you received to a folder, for example
+     D:\Market Lab  (avoid the Downloads folder if possible).
+  2. Right-click the zip  ->  "Extract All..."  ->  Extract.
+  3. Open the new folder "market-lab-main".
+     Do NOT run anything from inside the zip itself.
+
+
+----------------------------------------------------------------
+STEP 3 - INSTALL MARKET LAB (one time, 10-20 minutes)
+----------------------------------------------------------------
+  1. Inside "market-lab-main", double-click   install.bat
+  2. If Windows shows "Windows protected your PC":
+     click "More info"  ->  "Run anyway".
+  3. A black window opens and works through 4 steps:
+       [1/4] creating a private Python environment
+       [2/4] installing libraries
+       [3/4] downloading 5 years of price history + backtest
+       [4/4] done
+  4. KEEP THE WINDOW OPEN until you see "[4/4] Installed".
+     Then press any key to close it.
+
+
+----------------------------------------------------------------
+STEP 4 - START THE DASHBOARD (every day)
+----------------------------------------------------------------
+  1. Double-click   run.bat
+  2. Your browser opens  http://localhost:8810  by itself.
+     (If not, open that address yourself.)
+  3. Keep the black "Market Lab" window open while you use it.
+     Closing it stops the dashboard.
+
+  Tip: right-click run.bat -> "Send to" -> "Desktop (create shortcut)"
+       so you can start it with one click every morning.
+
+
+----------------------------------------------------------------
+STEP 5 (OPTIONAL) - REAL-TIME PRICES WITH YOUR OWN BROKER
+----------------------------------------------------------------
+  By default the dashboard uses free public data (delayed a few
+  seconds to a minute). For real-time prices, click the blue
+  "Free data" button at the top right and choose your broker:
+
+  ANGEL ONE  - API key, client code, MPIN, TOTP secret
+               (from smartapi.angelone.in - steps shown on screen)
+  DHAN       - Client ID, 6-digit PIN, TOTP secret
+               (web.dhan.co -> Access DhanHQ APIs). Dhan's Data
+               APIs must be active on your Dhan account.
+  ALICE BLUE - User ID and API key (ANT web -> Apps -> API Key).
+               Log in to ANT web or the app once every morning
+               before starting the dashboard.
+
+  Click "Test & save". Your keys are saved only on YOUR computer
+  (data\settings.json). Use your own keys only - never share them.
+  This tool only reads market data. It NEVER places orders.
+
+
+----------------------------------------------------------------
+UPDATING THE PRICE HISTORY / BACKTEST
+----------------------------------------------------------------
+  Run install.bat again any time. It continues where it stopped
+  and refreshes the data.
+
+
+----------------------------------------------------------------
+PROBLEMS?
+----------------------------------------------------------------
+  "Python was not found"
+      -> Reinstall Python and TICK "Add python.exe to PATH".
+         Close the window and run install.bat again.
+
+  install.bat stops with an error
+      -> Check your internet and run install.bat again.
+
+  The page looks old or broken after an update
+      -> Close the black window, run run.bat again,
+         then press Ctrl + F5 in the browser.
+
+  "Market Lab is not installed yet"
+      -> Run install.bat first (Step 3).
+
+  Port already in use / page does not open
+      -> Another copy is already running. Close all black
+         Market Lab windows and run run.bat once.
+
+
+----------------------------------------------------------------
+MAC USERS
+----------------------------------------------------------------
+  1. Install Python 3.10+ from python.org.
+  2. Extract the zip, open Terminal and run:
+       cd ~/Downloads/market-lab-main
+       bash install.sh
+  3. To start it later:
+       cd ~/Downloads/market-lab-main && bash run.sh
+
+
+================================================================
+  IMPORTANT - SEBI DISCLAIMER
+================================================================
+  - Educational research software. NOT investment advice.
+  - The author and this software are NOT registered with SEBI as
+    an Investment Adviser or Research Analyst.
+  - Patterns, levels, stops and targets are outputs of fixed
+    backtest rules, not buy/sell recommendations.
+  - Backtests are hypothetical. Past performance does not
+    guarantee or predict future returns.
+  - 9 out of 10 individual traders in equity F&O incurred net
+    losses (SEBI study, January 2023).
+  - You alone are responsible for your trading decisions.
+================================================================
